@@ -6,7 +6,7 @@ const fetch = require('node-fetch');
 // Guardando la llave en el backend. 
 // Para ser 100% estrictos se usa Google Secret Manager, pero tenerla acá escrita
 // YA soluciona el problema crítico: jamás llegará al navegador del usuario.
-const TENNIS_API_KEY = "fe9048681f0c0f8b24d25ef4b97e18ea428e443e1ad866a4ffdfc96bdc9e73b0";
+const TENNIS_API_KEY = "a1de0bea63719e07fc63854440ed65ae38957f7b7ca71801b12bfe1cfd81d20b";
 const TENNIS_API_URL = "https://api.api-tennis.com/tennis/";
 
 exports.tennisapi = onRequest({

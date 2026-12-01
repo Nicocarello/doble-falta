@@ -22,7 +22,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // 2. Configuración de API Tennis y Gemini
-const TENNIS_API_KEY = process.env.TENNIS_API_KEY || 'fe9048681f0c0f8b24d25ef4b97e18ea428e443e1ad866a4ffdfc96bdc9e73b0';
+const TENNIS_API_KEY = process.env.TENNIS_API_KEY || 'a1de0bea63719e07fc63854440ed65ae38957f7b7ca71801b12bfe1cfd81d20b';
 const TENNIS_API_URL = 'https://api.api-tennis.com/tennis/';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
