@@ -1,0 +1,29 @@
+name: Rotar API Key de Tenis (Noticias)
+
+on:
+  schedule:
+    # Corre a las 12:15 UTC (09:15 AM Argentina) los días 1, 14 y 27 de cada mes
+    - cron: '15 12 1,14,27 * *'
+  workflow_dispatch:
+
+jobs:
+  rotate-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          playwright install chromium --with-deps
+
+      - name: Generar nueva API key y actualizar Secret
+        env:
+          GH_TOKEN: ${{ secrets.PAT_GITHUB_SECRETS }}
+        run: python rotate_key.py
